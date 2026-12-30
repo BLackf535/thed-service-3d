@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact et devis · THED SERVICE</title>
+  <meta name="description" content="Demandez un devis à THED SERVICE, transitaire à Douala : téléphone, WhatsApp, e-mail, adresse et horaires." />
+  <meta property="og:title" content="Contact et devis · THED SERVICE" />
+  <meta property="og:description" content="Demandez un devis à THED SERVICE, transitaire à Douala : téléphone, WhatsApp, e-mail, adresse et horaires." />
+  <meta name="theme-color" content="#0a2347" />
+  <link rel="icon" href="assets/img/logo-thed.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header id="entete">
+    <a class="marque" href="index.html"><img src="assets/img/logo-thed.webp" width="48" height="48" alt="" /><span>THED SERVICE<small>Transit maritime et aérien</small></span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="apropos.html">À propos</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="bouton" href="contact.html#devis">Demander un devis</a>
+    </nav>
+    <button id="bouton-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+
+  <main id="contenu">
+    <section class="section large contact">
+      <div id="devis">
+        <h1>Parlons de votre marchandise</h1>
+        <p class="intro" style="margin-top:18px">Quelques informations suffisent pour commencer. Nous étudions votre demande, puis nous vous répondons avec une cotation, sans engagement.</p>
+        <form class="formulaire" id="form-devis" data-thed-form="devis">
+          <div><label for="nom">Nom complet *</label><input id="nom" name="nom" type="text" autocomplete="name" required /></div>
+          <div><label for="societe">Entreprise ou organisation</label><input id="societe" name="societe" type="text" autocomplete="organization" /></div>
+          <div><label for="tel">Téléphone / WhatsApp *</label><input id="tel" name="telephone" type="tel" autocomplete="tel" placeholder="+237 6XX XX XX XX" required /></div>
+          <div><label for="mail">E-mail *</label><input id="mail" name="email" type="email" autocomplete="email" required /></div>
+          <div><label for="service">Service souhaité *</label><select id="service" name="service" required><option value="">Choisir un service</option><option data-cle="maritime">Transit maritime</option><option data-cle="livraison">Dédouanement et livraison</option><option data-cle="aerien">Transit aérien</option><option data-cle="terrestre">Transport terrestre</option><option data-cle="conseil">Conseil douanier</option></select></div>
+          <div><label for="volume">Type de chargement</label><select id="volume" name="volume"><option value="">Je ne sais pas encore</option><option>Conteneur 20 pieds</option><option>Conteneur 40 pieds</option><option>Conteneur frigorifique</option><option>Plusieurs conteneurs</option><option>Groupage maritime (LCL)</option><option>Fret aérien (colis, palettes)</option><option>Véhicules, engins ou vrac</option></select></div>
+          <div><label for="depart">Ville ou port de départ</label><input id="depart" name="depart" type="text" placeholder="Anvers, Ningbo, Le Havre" /></div>
+          <div><label for="arrivee">Ville de destination</label><input id="arrivee" name="arrivee" type="text" placeholder="Douala, Yaoundé" /></div>
+          <div class="tout"><label for="details">Votre marchandise et vos contraintes</label><textarea id="details" name="details" placeholder="Nature, poids ou volume, numéro SH si vous le connaissez, date d'embarquement"></textarea></div>
+          <div class="case tout"><input id="urgent" name="urgent" type="checkbox" /><label for="urgent">C'est urgent : la marchandise est déjà arrivée ou des frais de stationnement courent.</label></div>
+          <div class="actions tout"><button class="bouton" type="submit">Envoyer ma demande</button><button class="bouton fonce" type="button" id="par-whatsapp">Envoyer par WhatsApp</button></div>
+          <p class="note tout">Vos informations servent uniquement à répondre à votre demande. <a href="mentions-legales.html">En savoir plus</a></p>
+        </form>
+      </div>
+      <div class="coordonnees">
+        <h2>Nous joindre</h2>
+        <div><h3>Téléphone</h3><a href="tel:+237674090272">+237 674 090 272</a><a href="tel:+237655160071">+237 655 160 071</a></div>
+        <div><h3>WhatsApp</h3><a href="https://wa.me/237674090272" target="_blank" rel="noopener">+237 674 090 272</a></div>
+        <div><h3>E-mail</h3><a href="mailto:info@theddouane-transit.com">info@theddouane-transit.com</a><a href="mailto:ferdinandboris@theddouane-transit.com">ferdinandboris@theddouane-transit.com</a></div>
+        <div><h3>Bureau</h3><p>Boulevard de la Marine, Bonanjo<br />face Direction portuaire, Douala</p></div>
+        <div><h3>Horaires</h3><p>Lundi au vendredi, 7 h 30 à 18 h<br />Samedi, 8 h à 13 h</p></div>
+      </div>
+    </section>
+    <div class="cadre-plein"><img class="pleine" src="assets/photos/04-scelle-large.webp" srcset="assets/photos/04-scelle-large-petit.webp 800w, assets/photos/04-scelle-large.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Le scellé orange posé sur la porte d’un conteneur" loading="lazy" /></div>
+    <section class="section large">
+      <h2 style="margin-bottom:28px">Questions fréquentes</h2>
+      <details><summary>Quels documents préparer pour un devis ?</summary><p>La facture commerciale ou proforma, la liste de colisage avec les poids et volumes, et le connaissement maritime (B/L) ou la LTA si la marchandise est déjà réservée. Vous pouvez les envoyer par e-mail ou WhatsApp.</p></details>
+      <details><summary>Combien de temps prend le dédouanement ?</summary><p>Cela dépend de la marchandise et du dossier. Si les documents préalables sont complets (DI, BESC, certificats), nous cherchons à obtenir la mainlevée au plus vite après l'arrivée. Nous vous donnons une estimation après étude.</p></details>
+      <details><summary>Comment suivre mon expédition ?</summary><p>Le suivi en ligne n'est pas encore disponible. Envoyez-nous votre numéro de B/L, de LTA ou de conteneur : nous vous répondons par téléphone, WhatsApp ou e-mail.</p></details>
+      <details><summary>Et pour le Tchad ou la Centrafrique ?</summary><p>Ce sont des destinations que nous avons l'ambition de desservir. Ces marchandises circulent sous un régime de transit international, avec un cautionnement. Contactez-nous pour étudier votre projet.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/img/logo-blanc.webp" width="72" height="72" alt="THED SERVICE" loading="lazy" />
+    <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="apropos.html">À propos</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></nav>
+    <p>© <span id="annee">2026</span> THED SERVICE. Transitaire et commissionnaire en douane, Douala, Cameroun.<br />Les images de ce site sont des illustrations.</p>
+  </footer>
+
+  <script src="assets/thed-forms.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

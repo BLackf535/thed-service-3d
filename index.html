@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr" class="charge">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THED SERVICE · Transit, dédouanement et logistique à Douala</title>
+  <meta name="description" content="THED SERVICE, transitaire et commissionnaire en douane à Douala : transit maritime et aérien, dédouanement, transport et livraison au Cameroun." />
+  <meta name="theme-color" content="#0a2347" />
+  <link rel="icon" href="assets/img/logo-thed.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/voyage-3d.css" />
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.js" } }</script>
+</head>
+<body>
+  <a class="evitement" href="#devis">Aller à la demande de devis</a>
+
+  <div id="ouverture" role="status" aria-label="Chargement du site">
+    <div class="embleme" aria-hidden="true">
+      <svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="250" /><circle id="anneau" cx="256" cy="256" r="250" pathLength="1" /></svg>
+      <img class="l-globe" src="assets/img/logo-globe.webp" alt="" />
+      <img class="l-navire" src="assets/img/logo-navire.webp" alt="" />
+      <img class="l-avion" src="assets/img/logo-avion.webp" alt="" />
+    </div>
+    <p id="etape">Préparation du voyage…</p>
+    <div class="barre"><i id="jauge"></i></div>
+  </div>
+  <noscript><style>#ouverture{display:none} html.charge{overflow:auto} #voile{opacity:1;z-index:0;background:url(assets/photos/01-navire-large.webp) center/cover}</style></noscript>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="affiche" aria-hidden="true"></div>
+  <div id="ombrage" aria-hidden="true"></div>
+  <div id="attente" aria-hidden="true">L'animation se prépare</div>
+  <div id="voile" aria-hidden="true"></div>
+  <div id="reperes" aria-hidden="true">
+    <div data-ancre="palonnier"><span>Palonnier<small>il verrouille les quatre coins</small></span></div>
+    <div data-ancre="marchandises"><span>Marchandises<small>cartons, sacs, fûts</small></span></div>
+    <div data-ancre="documents"><span>Dossier<small>facture, B/L, colisage, déclaration</small></span></div>
+    <div data-ancre="scelle"><span>Scellé<small>posé à la fermeture</small></span></div>
+    <div data-ancre="portecargo"><span>Porte cargo<small>les palettes entrent par ici</small></span></div>
+  </div>
+
+  <header id="entete">
+    <a class="marque" href="#accueil"><img src="assets/img/logo-thed.webp" width="48" height="48" alt="" /><span>THED SERVICE<small>Transit maritime et aérien</small></span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="services.html">Services</a>
+      <a href="apropos.html">À propos</a>
+      <a href="blog.html">Blog</a>
+      <a href="#contact">Contact</a>
+      <a class="bouton" href="#devis">Demander un devis</a>
+    </nav>
+    <button id="bouton-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+
+  <nav id="suivi" aria-label="Étapes du voyage">
+    <a href="#accueil" aria-current="step"><span>Navire</span></a>
+    <a href="#maritime"><span>Port</span></a>
+    <a href="#douane"><span>Douane</span></a>
+    <a href="#aerien"><span>Avion</span></a>
+    <a href="#route"><span>Route</span></a>
+    <a href="#livraison"><span>Livraison</span></a>
+    <a href="#devis"><span>Devis</span></a>
+  </nav>
+
+  <main>
+    <section class="chapitre" id="accueil" style="--h: 210">
+      <div class="colle"><div class="texte">
+        <h1>Votre partenaire <span style="white-space:nowrap">au-delà</span> des <em>frontières</em></h1>
+        <p class="chapo">THED SERVICE prend en charge vos marchandises à Douala : transit maritime et aérien, dédouanement, transport et livraison.</p>
+        <div class="actions"><a class="bouton" href="#devis">Demander un devis</a><a class="lien" href="#maritime">Suivre le conteneur</a></div>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="maritime" style="--h: 300">
+      <div class="colle"><div class="texte">
+        <h2>Du navire au quai, nous suivons votre conteneur</h2>
+        <p>Import ou export depuis le Port Autonome de Douala : nous prenons en charge vos manifestes, vos formalités et le suivi jusqu'à l'enlèvement de la marchandise.</p>
+        <ul><li>Contrôle du connaissement (B/L) et du bordereau BESC</li><li>Conteneurs complets et groupage</li><li>Attention portée aux délais de stationnement</li></ul>
+        <a class="lien" href="services.html#service-maritime">Le transit maritime en détail</a>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="douane" style="--h: 440">
+      <div class="colle"><div class="texte">
+        <h2>En douane, chaque pièce du dossier compte</h2>
+        <p>C'est notre métier. Nous préparons votre déclaration, vous conseillons sur le régime douanier adapté et vous accompagnons lors des visites, jusqu'à la mainlevée.</p>
+        <ul><li>Démarches électroniques e-GUCE et Camcis</li><li>Classement tarifaire selon le tarif CEMAC</li><li>Assistance en cas de contrôle</li></ul>
+        <a class="lien" href="services.html#service-conseil">Le conseil douanier en détail</a>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="aerien" style="--h: 300">
+      <div class="colle"><div class="texte">
+        <h2>Quand c'est urgent, votre fret passe par les airs</h2>
+        <p>Pièces de rechange, produits sensibles, denrées périssables : nous assurons les formalités de transit et de dédouanement à l'aéroport international de Douala.</p>
+        <ul><li>Suivi de la lettre de transport aérien (LTA)</li><li>Coordination avec les compagnies</li><li>Vigilance sur la chaîne du froid</li></ul>
+        <a class="lien" href="services.html#service-aerien">Le transit aérien en détail</a>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="route" style="--h: 270">
+      <div class="colle"><div class="texte">
+        <h2>Puis la route, jusqu'à votre ville</h2>
+        <p>Nous acheminons vos marchandises au Cameroun et vous tenons informés de l'avancement. Notre ambition : couvrir peu à peu toute la zone CEMAC.</p>
+        <a class="lien" href="services.html#service-terrestre">Le transport terrestre en détail</a>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="livraison" style="--h: 320">
+      <div class="colle"><div class="texte">
+        <h2>Livré à l'adresse que vous indiquez</h2>
+        <p>Après le dédouanement, nous livrons au lieu de votre choix. À l'arrivée, les plombs et l'état de la marchandise sont vérifiés, puis vous signez la décharge.</p>
+        <a class="lien" href="services.html#service-entrepot">La livraison en détail</a>
+      </div></div>
+    </section>
+
+    <section class="chapitre" id="devis">
+      <div class="texte devis">
+        <h2>Qu'est-ce que nous transportons pour vous ?</h2>
+        <form id="form-devis" data-thed-form="devis">
+          <div class="champ large"><label for="d-type">Type de chargement</label>
+            <input type="hidden" id="d-type" name="type_chargement" value="Conteneur 40 pieds" />
+            <div id="types" role="group" aria-label="Type de chargement">
+              <button type="button" data-type="20" aria-pressed="false">20 pieds</button><button type="button" data-type="40" aria-pressed="true">40 pieds</button><button type="button" data-type="frigo" aria-pressed="false">Frigo</button><button type="button" data-type="groupage" aria-pressed="false">Groupage</button><button type="button" data-type="aerien" aria-pressed="false">Aérien</button>
+            </div></div>
+          <div class="champ"><label for="d-depart">Départ</label><input id="d-depart" name="depart" type="text" placeholder="Ville ou port" /></div>
+          <div class="champ"><label for="d-arrivee">Destination</label><input id="d-arrivee" name="destination" type="text" placeholder="Ville au Cameroun" /></div>
+          <div class="champ large"><label for="d-march">Marchandise</label><input id="d-march" name="marchandise" type="text" placeholder="Nature, poids ou volume" /></div>
+          <div class="champ"><label for="d-nom">Nom ou société *</label><input id="d-nom" name="nom" type="text" autocomplete="name" required /></div>
+          <div class="champ"><label for="d-tel">Téléphone / WhatsApp *</label><input id="d-tel" name="telephone" type="tel" autocomplete="tel" required /></div>
+          <div class="champ large"><label for="d-mail">E-mail</label><input id="d-mail" name="email" type="email" autocomplete="email" /></div>
+          <div class="actions large"><button class="bouton" type="submit">Envoyer ma demande</button><button class="bouton clair" type="button" id="par-whatsapp">Envoyer par WhatsApp</button></div>
+        </form>
+      </div>
+    </section>
+
+    <div class="suite">
+      <section class="bloc" id="engagements">
+        <h2>Ce que vous pouvez attendre de nous</h2>
+        <dl>
+          <div><dt>Écoute</dt><dd>Nous cherchons d'abord à comprendre votre besoin, puis nous vous conseillons.</dd></div>
+          <div><dt>Rigueur</dt><dd>Des procédures maîtrisées et des engagements tenus, dossier après dossier.</dd></div>
+          <div><dt>Disponibilité</dt><dd>Une équipe joignable pour répondre à vos questions.</dd></div>
+          <div><dt>Réactivité</dt><dd>Vos demandes sont traitées sans attendre.</dd></div>
+          <div><dt>Transparence</dt><dd>Une information claire et honnête à chaque étape.</dd></div>
+        </dl>
+        <a class="lien" href="apropos.html">Mieux nous connaître</a>
+      </section>
+
+      <section class="bloc questions" id="questions">
+        <h2>Avant de nous écrire</h2>
+        <details><summary>Quels documents préparer ?</summary><p>La facture commerciale ou proforma, la liste de colisage avec les poids et volumes, et le connaissement maritime (B/L) ou la LTA si la marchandise est déjà réservée. Vous pouvez les envoyer par e-mail ou WhatsApp.</p></details>
+        <details><summary>Combien de temps prend le dédouanement ?</summary><p>Cela dépend de la marchandise et du dossier. Plus les documents sont complets tôt, plus vite la déclaration peut être déposée. Nous vous donnons une estimation après étude.</p></details>
+        <details><summary>Comment suivre mon expédition ?</summary><p>Le suivi en ligne n'est pas encore disponible. Envoyez-nous votre numéro de B/L, de LTA ou de conteneur : nous vous répondons par téléphone, WhatsApp ou e-mail.</p></details>
+      </section>
+
+      <section class="bloc" id="contact">
+        <h2>Nous trouver à Douala</h2>
+        <div class="contacts">
+          <div><h3>Téléphone</h3><a href="tel:+237674090272">+237 674 090 272</a><a href="tel:+237655160071">+237 655 160 071</a></div>
+          <div><h3>WhatsApp</h3><a href="https://wa.me/237674090272" target="_blank" rel="noopener">+237 674 090 272</a></div>
+          <div><h3>E-mail</h3><a href="mailto:info@theddouane-transit.com">info@theddouane-transit.com</a></div>
+          <div><h3>Bureau</h3><p>Boulevard de la Marine, Bonanjo<br />face Direction portuaire, Douala</p></div>
+          <div><h3>Horaires</h3><p>Lundi au vendredi, 7 h 30 à 18 h<br />Samedi, 8 h à 13 h</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <img src="assets/img/logo-blanc.webp" width="72" height="72" alt="THED SERVICE" loading="lazy" />
+    <nav aria-label="Pied de page"><a href="services.html">Services</a><a href="apropos.html">À propos</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></nav>
+    <p>© <span id="annee">2026</span> THED SERVICE. Transitaire et commissionnaire en douane, Douala, Cameroun.<br />Les images de ce site sont des illustrations.</p>
+  </footer>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/thed-forms.js"></script>
+  <script type="module" src="js/main-3d.js" onerror="document.documentElement.className='sans3d';document.getElementById('ouverture').remove()"></script>
+</body>
+</html>

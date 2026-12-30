@@ -1,0 +1,18 @@
+# Notes de travail, sources lourdes et essais
+IDEE.md
+LANCER.bat
+source/
+accueil-photos.html
+essai-video.html
+assets/videos/
+js/main.js
+js/photos.js
+js/devis.js
+css/voyage.css
+# Propre à l'hébergement officiel (PHP)
+send.php
+.htaccess
+robots.txt
+sitemap.xml
+.vercel
+.env*
